@@ -652,6 +652,9 @@
             <button onclick="simulateCrowd()" id="btn-simulate-crowd" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition flex items-center gap-1.5">
               <span>✨ Simulate Crowd</span>
             </button>
+            <button onclick="pickRandomLeaf()" id="btn-random-leaf" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-50 hover:bg-violet-100 text-violet-950 border border-violet-200 transition flex items-center gap-1.5" title="Spin and pick a random leaf from the active branch or whole canopy">
+              <span>🎲 Pick Random Leaf</span>
+            </button>
             <button onclick="triggerWindGust()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-100 hover:bg-parchment-200 text-forest-900 border border-parchment-300 transition flex items-center gap-1">
               <span>🍃 Trigger Breeze</span>
             </button>
@@ -1199,6 +1202,8 @@
     let selectedParticipantBranchId = null;
     let spotlightIndex = -1;
     let spotlightAutoplayTimer = null;
+    let randomPickHistory = new Set();
+    let isRandomSpinning = false;
     let highlightedLeafId = null;
     let lastSubmittedLeafId = null;
     let treeZoom = 1.0;
@@ -2613,6 +2618,83 @@
       showToast('✦ Spotlight cycling every 4.5s');
     }
 
+    /**
+     * Random Leaf Picker: Spins across eligible leaves (respecting branch filter & avoiding repeats)
+     */
+    function pickRandomLeaf() {
+      const session = getActiveSession();
+      if (!session || session.leaves.length === 0) {
+        showToast('Plant or simulate a few leaves first!');
+        return;
+      }
+      if (isRandomSpinning) return;
+
+      stopSpotlightAutoplay();
+
+      // Respect active branch filter if a specific bough is selected
+      const candidateIndices = session.leaves
+        .map((leaf, idx) => ({ leaf, idx }))
+        .filter(({ leaf }) => activeBranchFilter === 'ALL' || leaf.branchId === activeBranchFilter)
+        .map(({ idx }) => idx);
+
+      if (candidateIndices.length === 0) {
+        showToast('No leaves on the filtered branch yet!');
+        return;
+      }
+
+      // Filter out already-picked leaves until every leaf in the pool has had a turn
+      let unvisited = candidateIndices.filter(idx => !randomPickHistory.has(session.leaves[idx].id));
+      if (unvisited.length === 0) {
+        randomPickHistory.clear();
+        unvisited = candidateIndices;
+      }
+
+      const chosenGlobalIdx = unvisited[Math.floor(Math.random() * unvisited.length)];
+      const chosenLeaf = session.leaves[chosenGlobalIdx];
+      randomPickHistory.add(chosenLeaf.id);
+
+      const btn = document.getElementById('btn-random-leaf');
+      isRandomSpinning = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+      }
+
+      // Animated roulette hop across leaves before landing on the winner
+      const totalHops = Math.min(10, Math.max(5, candidateIndices.length * 2));
+      let hop = 0;
+
+      const stepSpin = () => {
+        if (hop < totalHops) {
+          const previewIdx = candidateIndices[Math.floor(Math.random() * candidateIndices.length)];
+          highlightedLeafId = session.leaves[previewIdx].id;
+          playChimeSound('sprout');
+          renderTree();
+          hop++;
+          setTimeout(stepSpin, 65 + hop * 18);
+        } else {
+          isRandomSpinning = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('opacity-75');
+          }
+          highlightedLeafId = chosenLeaf.id;
+          openLeafSpotlight(chosenGlobalIdx);
+          triggerWindGust();
+          const b = session.branches.find(br => br.id === chosenLeaf.branchId);
+          showToast(`🎲 Picked ${chosenLeaf.author || 'Anonymous'} on ${b ? b.label : 'the canopy'}!`);
+          setTimeout(() => {
+            if (highlightedLeafId === chosenLeaf.id) {
+              highlightedLeafId = null;
+              renderTree();
+            }
+          }, 3500);
+        }
+      };
+
+      stepSpin();
+    }
+
     function stopSpotlightAutoplay() {
       if (spotlightAutoplayTimer) {
         clearInterval(spotlightAutoplayTimer);
@@ -3645,6 +3727,7 @@
       cycleSpotlight,
       closeSpotlight,
       simulateCrowd,
+      pickRandomLeaf,
       triggerWindGust,
       toggleSpotlightAutoplay,
       toggleSubmissionsLock,
