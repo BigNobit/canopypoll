@@ -116,7 +116,7 @@
     }
 
     .leaf-highlighted {
-      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)) brightness(1.12) !important;
+      filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.98)) brightness(1.15) !important;
     }
 
     .firefly-particle {
@@ -128,6 +128,36 @@
       transform-box: fill-box;
       transform-origin: center;
       animation: pulseRing 1.6s ease-out infinite;
+    }
+
+    /* Full Screen / Theater Stage Mode */
+    .stage-fullscreen-fallback {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .stage-fullscreen-fallback #svg-viewport-wrapper,
+    #tree-stage-card:fullscreen #svg-viewport-wrapper {
+      flex: 1 1 auto !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+    }
+
+    #tree-stage-card:fullscreen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex !important;
+      flex-direction: column !important;
     }
 
     /* Subtle scrollbar styling */
@@ -159,25 +189,25 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Logo (Returns to Session Hub) -->
       <div class="flex items-center gap-3">
-        <button onclick="navigateToView('hub')" class="flex items-center gap-2.5 text-left group focus:outline-none" title="Return to CanopyPoll Session Hub">
-          <div class="w-10 h-10 rounded-2xl bg-forest-900 text-emerald-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+        <div class="flex items-center gap-2.5 text-left">
+          <button onclick="navigateToView('hub')" class="w-10 h-10 rounded-2xl bg-forest-900 text-emerald-300 flex items-center justify-center shadow-sm hover:scale-105 transition focus:outline-none" title="Return to CanopyPoll Session Hub">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-7m0 0c-3.5 0-6-2.5-6-6 0-2.5 1.5-4.5 3.5-5.5C10.5 1.5 13.5 1.5 14.5 2.5 16.5 3.5 18 5.5 18 8c0 3.5-2.5 6-6 6z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8"/>
             </svg>
-          </div>
+          </button>
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-forest-950">CanopyPoll</span>
-              <!-- Real-Time Cloud / Local Sync Status Badge (Click to configure or check Firebase) -->
-              <button onclick="openCloudSetupModal()" id="cloud-status-pill" class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-300 transition cursor-pointer" title="Check or configure Firebase Realtime Database region">
+              <button onclick="navigateToView('hub')" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-forest-950 hover:text-emerald-800 transition focus:outline-none">CanopyPoll</button>
+              <!-- Real-Time Cloud / Local Sync Status Badge -->
+              <button type="button" onclick="openCloudSetupModal()" id="cloud-status-pill" class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-300 transition cursor-pointer" title="Check or configure Firebase Realtime Database region">
                 <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
                 <span id="cloud-status-text">☁️ Connecting to canopypoll-live...</span>
               </button>
             </div>
             <p class="text-[11px] text-slate-500 hidden sm:block">Watch team values &amp; ideas sprout in real time</p>
           </div>
-        </button>
+        </div>
       </div>
 
       <!-- Studio Mode Switcher (Visible when inside Active Workshop Studio) -->
@@ -246,7 +276,6 @@
     
     <!-- Botanical Hero Section -->
     <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-950 via-forest-900 to-[#194837] text-white p-7 sm:p-12 shadow-xl border border-emerald-800/40">
-      <!-- Decorative SVG Canopy Silhouette -->
       <svg class="absolute -right-12 -bottom-10 w-80 sm:w-[440px] h-auto text-emerald-400/10 pointer-events-none" viewBox="0 0 400 320" fill="currentColor">
         <path d="M200 310 C200 240, 195 190, 140 140 C95 100, 45 110, 20 80 C65 75, 115 85, 165 125 C175 75, 145 35, 125 10 C165 25, 190 65, 200 115 C210 65, 235 25, 275 10 C255 35, 225 75, 235 125 C285 85, 335 75, 380 80 C355 110, 305 100, 260 140 C205 190, 200 240, 200 310 Z"/>
       </svg>
@@ -352,7 +381,7 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-900">Leadership &amp; Strategy</span>
-              <span class="text-xs font-semibold text-slate-400">2 Boughs</span>
+              <span class="text-xs font-semibold text-slate-400">4 Boughs</span>
             </div>
             <h3 class="font-serif font-bold text-xl text-forest-950">Vision &amp; Execution</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
@@ -360,7 +389,7 @@
             </p>
             <div class="flex flex-wrap gap-1.5 pt-1">
               <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-800 border border-purple-200">VISION</span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">EXECUTION</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">IMPACT</span>
             </div>
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-parchment-100">
@@ -413,9 +442,7 @@
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Tree Branches (2 to 6 Pillars)</label>
               <button type="button" onclick="addBuilderBranchRow()" id="builder-add-branch-btn" class="text-xs font-bold text-emerald-700 hover:text-emerald-900">+ Add Branch</button>
             </div>
-            <div id="builder-branches-container" class="space-y-2">
-              <!-- Populated dynamically by JS -->
-            </div>
+            <div id="builder-branches-container" class="space-y-2"></div>
           </div>
 
           <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
@@ -440,9 +467,7 @@
           <span id="saved-sessions-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-parchment-100 text-forest-900">1 saved</span>
         </div>
 
-        <div id="saved-sessions-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="saved-sessions-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
       </div>
     </div>
   </section>
@@ -452,7 +477,7 @@
   <!-- ===================================================================== -->
   <main id="view-studio" class="hidden flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- LEFT / PRIMARY: PRESENTER TREE STAGE (8 Cols in Split, 12 Cols in Presenter) -->
+    <!-- LEFT / PRIMARY: PRESENTER TREE STAGE -->
     <section id="presenter-panel" class="lg:col-span-8 flex flex-col gap-4">
       
       <!-- Top Session Info & QR Invite Card -->
@@ -466,7 +491,7 @@
               🔒 Locked
             </span>
             <span id="studio-sync-indicator" class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 bg-parchment-100 px-2 py-0.5 rounded-full" title="Real-time sync status">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Local Sync
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Connecting...
             </span>
             <button onclick="openPromptEditorModal()" class="text-xs text-slate-400 hover:text-forest-800 underline transition">Edit prompt</button>
           </div>
@@ -488,15 +513,13 @@
       <!-- Interactive Living Tree Canvas Container -->
       <div id="tree-stage-card" class="relative bg-gradient-to-b from-[#f3f8f4] via-[#faf8f1] to-[#ede6d4] rounded-3xl border border-parchment-200 shadow-xs overflow-hidden transition-colors duration-700">
         
-        <!-- Top Overlay Controls: Branch Focus Filters & Atmospheric Lighting -->
+        <!-- Top Overlay Controls: Branch Focus Filters, Lighting, Zoom & Full Screen -->
         <div class="absolute top-3.5 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
           
           <!-- Branch Focus Pills -->
-          <div id="branch-filter-bar" class="flex flex-wrap items-center gap-1.5 pointer-events-auto bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-parchment-200/90 shadow-2xs">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="branch-filter-bar" class="flex flex-wrap items-center gap-1.5 pointer-events-auto bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-parchment-200/90 shadow-2xs"></div>
 
-          <!-- Lighting Ambiance & Zoom Controls -->
+          <!-- Lighting Ambiance, Zoom & Full Screen Controls -->
           <div class="flex items-center gap-1.5 pointer-events-auto">
             <div class="flex items-center bg-white/90 backdrop-blur-md p-1 rounded-xl border border-parchment-200 shadow-2xs" title="Atmosphere Lighting">
               <button onclick="setAmbiance('morning')" id="amb-morning" class="amb-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-forest-900 text-white transition">☀️ Dew</button>
@@ -510,6 +533,25 @@
               <span id="zoom-level-label" class="px-1.5 text-[11px] font-mono font-bold text-forest-900">100%</span>
               <button onclick="adjustTreeZoom(0.15)" class="px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-parchment-100" title="Zoom In">+</button>
             </div>
+
+            <!-- Full Screen Stage Button -->
+            <button onclick="toggleStageFullscreen()" id="btn-stage-fullscreen" class="flex items-center gap-1.5 bg-white/90 hover:bg-white backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-parchment-200 shadow-2xs text-[11px] font-bold text-forest-900 transition" title="Toggle Full Screen Presentation Stage (Shortcut: F)">
+              <svg id="fs-icon-expand" class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+              </svg>
+              <svg id="fs-icon-compress" class="w-3.5 h-3.5 text-rose-600 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
+              </svg>
+              <span id="fs-btn-label" class="hidden md:inline">Full Screen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Screen Floating Question & Room Banner (Shown only while in Full Screen) -->
+        <div id="fullscreen-stage-hud" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none max-w-2xl w-[92%] text-center">
+          <div class="inline-flex flex-col items-center bg-forest-950/85 backdrop-blur-md text-white px-5 py-2.5 rounded-2xl border border-white/15 shadow-lg">
+            <span id="fs-hud-room" class="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-300">Room 4829 71</span>
+            <p id="fs-hud-prompt" class="font-serif font-bold text-sm sm:text-base text-parchment-50 leading-snug mt-0.5"></p>
           </div>
         </div>
 
@@ -517,20 +559,17 @@
         <div id="svg-viewport-wrapper" class="relative w-full aspect-[16/11] sm:aspect-[16/10] min-h-[400px] max-h-[650px] flex items-center justify-center select-none overflow-hidden">
           <svg id="living-tree-svg" viewBox="0 0 1000 660" class="w-full h-full overflow-visible transition-transform duration-300 ease-out" preserveAspectRatio="xMidYMax meet">
             <defs>
-              <!-- Canopy Aura Glow -->
               <radialGradient id="canopyAura" cx="50%" cy="42%" r="48%">
                 <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
                 <stop offset="65%" stop-color="#34d399" stop-opacity="0.06"/>
                 <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
               </radialGradient>
 
-              <!-- Dappled Sunbeam Gradient -->
               <linearGradient id="sunRayGrad" x1="0%" y1="0%" x2="30%" y2="100%">
                 <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.5"/>
                 <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
               </linearGradient>
 
-              <!-- Trunk & Bark Gradient -->
               <linearGradient id="barkGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#36241b"/>
                 <stop offset="45%" stop-color="#563c2d"/>
@@ -538,18 +577,15 @@
                 <stop offset="100%" stop-color="#2b1c14"/>
               </linearGradient>
 
-              <!-- Ground Meadow Gradient -->
               <linearGradient id="meadowGradient" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop id="meadow-stop-1" offset="0%" stop-color="#d5e4d2"/>
                 <stop id="meadow-stop-2" offset="100%" stop-color="#bfd4ba"/>
               </linearGradient>
 
-              <!-- Leaf Shadow -->
               <filter id="leafShadow" x="-25%" y="-25%" width="150%" height="150%">
                 <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#102a20" flood-opacity="0.2"/>
               </filter>
 
-              <!-- Bioluminescent Dew Glow for Heavily Watered Leaves -->
               <filter id="wateredGlow" x="-35%" y="-35%" width="170%" height="170%">
                 <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#38bdf8" flood-opacity="0.65"/>
               </filter>
@@ -573,26 +609,17 @@
 
             <!-- Swaying Living Tree Group -->
             <g id="tree-sway-wrapper" class="tree-sway-group">
-              
-              <!-- Organic Trunk & Roots -->
               <g id="tree-trunk-layer">
                 <path d="M 380 638 C 435 632, 464 590, 470 520 C 475 465, 478 425, 474 385 L 526 385 C 522 425, 525 465, 530 520 C 536 590, 565 632, 620 638 C 572 636, 540 624, 518 636 C 506 626, 494 626, 482 636 C 460 624, 428 636, 380 638 Z" fill="url(#barkGradient)"/>
-                <!-- Bark Grain Lines -->
                 <path d="M 489 615 Q 487 530 491 440" stroke="#281a12" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.45"/>
                 <path d="M 511 622 Q 513 545 508 455" stroke="#6f513e" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.45"/>
                 <path d="M 499 580 Q 502 510 498 410" stroke="#281a12" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.35"/>
-                <!-- Root Medallion -->
                 <rect x="442" y="548" width="116" height="22" rx="11" fill="#2c1e16" opacity="0.82"/>
                 <text id="tree-roots-label" x="500" y="562.5" text-anchor="middle" fill="#e6f3ed" font-size="9.5" font-weight="800" letter-spacing="0.08em">OUR ROOTS</text>
               </g>
 
-              <!-- Dynamic Boughs & Sub-Twigs Layer -->
               <g id="tree-branches-layer"></g>
-
-              <!-- Dynamic Leaves Layer -->
               <g id="tree-leaves-layer"></g>
-
-              <!-- Branch Title Plaques Layer -->
               <g id="tree-labels-layer"></g>
             </g>
           </svg>
@@ -616,7 +643,7 @@
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div class="space-y-1.5 flex-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                <span id="spotlight-mode-badge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
                   ✦ Leaf Spotlight
                 </span>
                 <span id="spotlight-branch-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300">
@@ -628,7 +655,10 @@
               <p id="spotlight-why-text" class="font-serif text-lg sm:text-xl text-parchment-50 leading-snug pt-0.5"></p>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-start">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 self-end sm:self-start">
+              <button onclick="pickRandomLeaf()" class="px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/40 text-amber-200 text-xs font-bold transition flex items-center gap-1" title="Spin again to pick another random leaf">
+                <span>🎲 Pick Again</span>
+              </button>
               <button onclick="waterSpotlightLeaf()" class="px-3.5 py-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 text-sky-100 text-xs font-bold transition flex items-center gap-1.5" title="Water this leaf to grow it larger!">
                 <span>💧 Water Leaf</span>
                 <span id="spotlight-water-count" class="bg-sky-400/30 px-1.5 py-0.2 rounded-md text-white">0</span>
@@ -649,18 +679,18 @@
         <!-- PRESENTER FACILITATION TOOLBAR -->
         <div class="bg-white/95 border-t border-parchment-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="simulateCrowd()" id="btn-simulate-crowd" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition flex items-center gap-1.5">
-              <span>✨ Simulate Crowd</span>
-            </button>
-            <button onclick="pickRandomLeaf()" id="btn-random-leaf" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-50 hover:bg-violet-100 text-violet-950 border border-violet-200 transition flex items-center gap-1.5" title="Spin and pick a random leaf from the active branch or whole canopy">
+            <button onclick="pickRandomLeaf()" id="btn-random-leaf" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-forest-900 hover:bg-forest-800 text-amber-200 border border-forest-800 shadow-2xs transition flex items-center gap-1.5" title="Spin and select a random leaf from the canopy to spotlight">
               <span>🎲 Pick Random Leaf</span>
-            </button>
-            <button onclick="triggerWindGust()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-100 hover:bg-parchment-200 text-forest-900 border border-parchment-300 transition flex items-center gap-1">
-              <span>🍃 Trigger Breeze</span>
             </button>
             <button onclick="toggleSpotlightAutoplay()" id="btn-spotlight-toggle" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-2xs transition flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               <span id="spotlight-btn-label">Spotlight Mode</span>
+            </button>
+            <button onclick="simulateCrowd()" id="btn-simulate-crowd" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition flex items-center gap-1.5">
+              <span>✨ Simulate Crowd</span>
+            </button>
+            <button onclick="triggerWindGust()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-parchment-100 hover:bg-parchment-200 text-forest-900 border border-parchment-300 transition flex items-center gap-1">
+              <span>🍃 Breeze</span>
             </button>
           </div>
 
@@ -676,7 +706,7 @@
       </div>
     </section>
 
-    <!-- RIGHT / SECONDARY: PARTICIPANT MOBILE SUBMISSION & PEER STREAM (4 Cols) -->
+    <!-- RIGHT / SECONDARY: PARTICIPANT MOBILE SUBMISSION & PEER STREAM -->
     <aside id="participant-panel" class="lg:col-span-4 flex flex-col gap-4">
       <div class="bg-white rounded-3xl border border-parchment-200 shadow-xs overflow-hidden">
         <!-- Card Header -->
@@ -688,7 +718,13 @@
           <span class="font-mono text-xs bg-white/10 px-2.5 py-1 rounded-lg text-emerald-100" id="participant-room-badge">Room 4829 71</span>
         </div>
 
-        <!-- Mobile-friendly Live Prompt Banner (Visible especially when in Participant-only mode) -->
+        <!-- Waiting for Presenter Sync Banner (Shown while participant phone fetches room branches) -->
+        <div id="participant-sync-waiting-banner" class="hidden bg-amber-50 border-b border-amber-200 px-5 py-3 flex items-center gap-2.5 text-xs text-amber-950">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping shrink-0"></span>
+          <span>Syncing live branches for <strong>Room <span id="waiting-room-label"></span></strong> from presenter...</span>
+        </div>
+
+        <!-- Live Prompt Banner -->
         <div id="participant-prompt-box" class="bg-parchment-50 border-b border-parchment-200 px-5 py-3">
           <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Current Question</div>
           <p id="participant-prompt-text" class="text-xs sm:text-sm font-semibold text-forest-950 mt-0.5 leading-snug">
@@ -696,26 +732,15 @@
           </p>
         </div>
 
-        <!-- Participant Room Connection / Waiting Banner -->
-        <div id="participant-room-status-banner" class="hidden mx-5 mt-4 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-950 flex items-center justify-between gap-2">
-          <span id="participant-room-status-text">⏳ Connecting to presenter's room...</span>
-          <button type="button" onclick="retryRoomSync()" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300 font-bold text-[11px] transition">↻ Refresh</button>
-        </div>
-
         <!-- Submission Form -->
         <form id="leaf-submission-form" onsubmit="handleParticipantSubmit(event)" class="p-5 space-y-4">
-          
-          <!-- Step 1: Choose Branch -->
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
               1. Pick a Branch
             </label>
-            <div id="participant-branch-selector" class="grid grid-cols-2 gap-2">
-              <!-- Dynamically populated branch pills -->
-            </div>
+            <div id="participant-branch-selector" class="grid grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- Step 2: Enter "Why" with Guided Starter Chips -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="why-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -724,7 +749,6 @@
               <span id="char-counter" class="text-[11px] font-semibold text-slate-400">0 / 150</span>
             </div>
 
-            <!-- Guided Prompt Chips -->
             <div class="flex flex-wrap gap-1.5 mb-2">
               <button type="button" onclick="applyStarterChip('Because when we ')" class="text-[11px] px-2.5 py-1 rounded-full bg-parchment-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-900 border border-parchment-200 transition">“Because when we…”</button>
               <button type="button" onclick="applyStarterChip('It helps our team ')" class="text-[11px] px-2.5 py-1 rounded-full bg-parchment-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-900 border border-parchment-200 transition">“It helps our team…”</button>
@@ -742,7 +766,6 @@
             ></textarea>
           </div>
 
-          <!-- Step 3: Optional Name / Role -->
           <div>
             <label for="author-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
               3. Your Name or Role <span class="text-slate-400 font-normal lowercase">(optional)</span>
@@ -756,7 +779,6 @@
             />
           </div>
 
-          <!-- Submit Button -->
           <button
             id="submit-leaf-btn"
             type="submit"
@@ -765,7 +787,6 @@
             <span>🌱 Plant Leaf on Tree</span>
           </button>
 
-          <!-- Post-Submission Confirmation & "View My Leaf" Trigger -->
           <div id="last-submitted-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between gap-2">
             <div class="text-xs text-emerald-950">
               <span class="font-bold">Leaf sprouted!</span> Want to spot it on the tree?
@@ -776,15 +797,13 @@
           </div>
         </form>
 
-        <!-- Live Peer Canopy Stream (Water / Upvote Peers' Leaves) -->
+        <!-- Live Peer Canopy Stream -->
         <div class="border-t border-parchment-200 bg-parchment-50/75 px-5 py-4">
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Live Canopy Stream (Tap 💧 to Grow)</span>
             <span id="stream-total-badge" class="text-[11px] font-bold text-emerald-800">0 leaves</span>
           </div>
-          <div id="live-peer-stream" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-            <!-- Dynamically populated peer leaves -->
-          </div>
+          <div id="live-peer-stream" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </aside>
@@ -805,15 +824,11 @@
         </button>
       </div>
 
-      <!-- Active Branches List -->
       <div class="space-y-2">
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Active Boughs (Min 2, Max 6)</label>
-        <div id="modal-branches-list" class="space-y-2">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="modal-branches-list" class="space-y-2"></div>
       </div>
 
-      <!-- Add New Branch Form -->
       <form onsubmit="handleAddBranchInModal(event)" class="pt-4 border-t border-parchment-200 space-y-3">
         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Sprout a New Branch</label>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -852,8 +867,6 @@
   <!-- ===================================================================== -->
   <div id="harvest-modal" class="hidden fixed inset-0 z-50 bg-forest-950/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-parchment-200 max-w-4xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
-      
-      <!-- Header & Export Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-parchment-200">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Canopy Analytics</span>
@@ -877,18 +890,15 @@
         </div>
       </div>
 
-      <!-- Scrollable Analytics Body -->
-      <div id="harvest-body" class="py-5 overflow-y-auto space-y-6 flex-1 pr-1">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="harvest-body" class="py-5 overflow-y-auto space-y-6 flex-1 pr-1"></div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: QR CODE & MULTI-TAB INVITE MODAL                             -->
+  <!-- MODAL 3: QR CODE & MULTI-DEVICE INVITE MODAL                          -->
   <!-- ===================================================================== -->
   <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-forest-950/55 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-parchment-200 max-w-sm w-full p-6 shadow-2xl space-y-5 text-center">
+    <div class="bg-white rounded-3xl border border-parchment-200 max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">Join Live Workshop</span>
         <button onclick="closeQrModal()" class="p-1.5 rounded-xl hover:bg-parchment-100 text-slate-500">
@@ -896,16 +906,15 @@
         </button>
       </div>
 
-      <!-- Scannable/Visual QR Code Canvas -->
       <div class="bg-parchment-50 border border-parchment-200 rounded-3xl p-5 flex flex-col items-center">
         <div id="qr-code-target" class="rounded-2xl bg-white p-3 border border-parchment-200 shadow-2xs flex items-center justify-center min-h-[196px] min-w-[196px]"></div>
         <div class="mt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Room Code</div>
         <div id="qr-modal-room-code" class="font-mono font-extrabold text-2xl tracking-widest text-forest-950 mt-0.5">4829 71</div>
-        <div id="qr-modal-url-preview" class="mt-1.5 text-[10px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-lg max-w-full truncate"></div>
+        <div id="qr-modal-url-preview" class="mt-2 px-2.5 py-1 rounded-lg bg-white border border-parchment-200 font-mono text-[10px] text-slate-600 break-all max-w-full"></div>
       </div>
 
       <p id="qr-modal-helper-text" class="text-xs text-slate-600 leading-relaxed">
-        Scan with any phone or open a second tab in <strong class="text-forest-950">Participant Mobile View</strong>—leaves and water droplets sync live!
+        Scan with any smartphone camera to open <strong class="text-forest-950">bignobit.github.io/canopypoll</strong> and sprout leaves onto your screen in real time!
       </p>
 
       <div class="flex flex-col gap-2">
@@ -944,7 +953,7 @@
           <span>✅ Pre-configured with <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-emerald-200">canopypoll-live</code> (Firebase v13.4.0)</span>
         </div>
         <p class="text-emerald-800/90 leading-relaxed">
-          Make sure <strong>Realtime Database</strong> is created in your Firebase Console (in <em>Test Mode</em>). CanopyPoll automatically checks both US (<code class="font-mono">firebaseio.com</code>) and Singapore (<code class="font-mono">asia-southeast1.firebasedatabase.app</code>) endpoints.
+          Make sure <strong>Realtime Database</strong> is created in your Firebase Console (with <code class="font-mono">".read": true, ".write": true</code>). CanopyPoll automatically checks both US (<code class="font-mono">firebaseio.com</code>) and Singapore (<code class="font-mono">asia-southeast1.firebasedatabase.app</code>) endpoints.
         </p>
       </div>
 
@@ -953,8 +962,8 @@
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Optional Custom Database URL or Firebase Config Override</label>
           <textarea
             id="firebase-config-textarea"
-            rows="6"
-            placeholder='Optional: Paste a custom databaseURL (e.g. https://canopypoll-live-default-rtdb.europe-west1.firebasedatabase.app) or full firebaseConfig JSON'
+            rows="5"
+            placeholder='Optional: Paste a custom databaseURL (e.g. https://canopypoll-live-default-rtdb.asia-southeast1.firebasedatabase.app)'
             class="w-full rounded-2xl border border-parchment-300 bg-parchment-50/70 p-3 font-mono text-xs text-forest-950 focus:outline-none focus:border-emerald-600"
           ></textarea>
         </div>
@@ -1035,9 +1044,6 @@
       runTransaction
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-    /**
-     * User's Pre-Configured Firebase Web App Credentials (`canopypoll-live`)
-     */
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyB1DEpAthVqNh0qZtszsbtq8xXxftwgLLw",
       authDomain: "canopypoll-live.firebaseapp.com",
@@ -1046,6 +1052,9 @@
       messagingSenderId: "413866022242",
       appId: "1:413866022242:web:2ee54f0130002081a9483b"
     };
+
+    // Public GitHub Pages URL so QR codes always point to the live site
+    const PRODUCTION_PUBLIC_URL = 'https://bignobit.github.io/canopypoll/index.html';
 
     const STORAGE_KEY = 'canopypoll_sessions_v3';
     const ACTIVE_ID_KEY = 'canopypoll_active_id_v3';
@@ -1179,7 +1188,6 @@
       }
     };
 
-    // Crowd Simulation Pool for Instant Live Demos
     const CROWD_RESPONSES = [
       { branchHint: 'TRUST', why: 'Assuming good intent removes politics and lets us focus on users.', author: 'Chloe W.' },
       { branchHint: 'OWNERSHIP', why: 'Seeing a problem and fixing it—even outside my job title—builds pride.', author: 'Liam D.' },
@@ -1195,28 +1203,27 @@
     // Runtime Application State
     let sessions = [];
     let activeSessionId = null;
-    let currentView = 'hub'; // 'hub' | 'studio'
-    let studioMode = 'split'; // 'split' | 'presenter' | 'participant'
-    let isRemoteRoomHydrated = false;
+    let currentView = 'hub';
+    let studioMode = 'split';
     let activeBranchFilter = 'ALL';
     let selectedParticipantBranchId = null;
     let spotlightIndex = -1;
     let spotlightAutoplayTimer = null;
-    let randomPickHistory = new Set();
-    let isRandomSpinning = false;
     let highlightedLeafId = null;
     let lastSubmittedLeafId = null;
     let treeZoom = 1.0;
     let audioEnabled = false;
     let audioCtx = null;
+    let awaitingRemoteRoomHydration = false;
+    let randomPickSpinTimer = null;
+    let randomPickHistory = new Set();
+    let lastPickWasRandom = false;
 
-    // Builder temporary branches state
     let builderBranches = [
       { label: 'TRUST', desc: 'Psychological safety & candor', palette: 'emerald' },
       { label: 'OWNERSHIP', desc: 'Stewardship & follow-through', palette: 'amber' }
     ];
 
-    // Real-time Cross-Tab BroadcastChannel
     let broadcastChannel = null;
     try {
       if ('BroadcastChannel' in window) {
@@ -1241,9 +1248,6 @@
       console.warn('BroadcastChannel unavailable:', err);
     }
 
-    /**
-     * Helper: Get currently active workshop session object
-     */
     function getActiveSession() {
       let s = sessions.find(item => item.id === activeSessionId);
       if (!s && sessions.length > 0) {
@@ -1253,9 +1257,6 @@
       return s;
     }
 
-    /**
-     * Load & Persist Sessions in localStorage
-     */
     function loadSessionsFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1273,7 +1274,6 @@
         console.warn('Failed to load sessions:', e);
       }
 
-      // Seed default "TRUST & OWNERSHIP" session on first visit
       if (sessions.length === 0) {
         const defaultSession = buildSessionFromTemplate('values', true, '4829 71');
         sessions.push(defaultSession);
@@ -1284,7 +1284,6 @@
 
     function persistSessions(shouldBroadcast = true) {
       try {
-        // Strip transient `isNew` animation flags before saving
         const sanitized = sessions.map(s => ({
           ...s,
           leaves: s.leaves.map(l => ({ ...l, isNew: false }))
@@ -1300,7 +1299,7 @@
             activeSessionId
           });
         }
-        if (shouldBroadcast && !isApplyingRemoteSnapshot && isFirebaseConfigured && fbDb) {
+        if (shouldBroadcast && !isApplyingRemoteSnapshot && isFirebaseConfigured && fbDb && studioMode !== 'participant') {
           pushActiveSessionToFirebase();
         }
       } catch (e) {
@@ -1322,7 +1321,6 @@
       let baseCfg = { ...DEFAULT_FIREBASE_CONFIG };
       let customDbUrl = null;
 
-      // 1. Check URL ?db= or ?cfg= override (embedded in QR code if user customized region)
       try {
         const params = new URLSearchParams(window.location.search);
         const urlDb = params.get('db');
@@ -1343,7 +1341,6 @@
         console.warn('URL override parse warning:', e);
       }
 
-      // 2. Check localStorage override if saved via Cloud Setup modal
       if (!customDbUrl) {
         try {
           const stored = localStorage.getItem(FIREBASE_OVERRIDE_KEY);
@@ -1355,8 +1352,6 @@
         } catch (e) {}
       }
 
-      // Intelligent databaseURL resolution for `canopypoll-live`:
-      // Try customDbUrl first (if set), followed by US-Central and Singapore (asia-southeast1) default RTDB endpoints
       const pid = baseCfg.projectId || 'canopypoll-live';
       const candidates = [
         customDbUrl,
@@ -1385,7 +1380,6 @@
           clearTimeout(dbRegionFallbackTimer);
         }
 
-        // If this endpoint does not connect within 4.5s (e.g. database created in Singapore instead of US), try next candidate
         dbRegionFallbackTimer = setTimeout(() => {
           if (!isFirebaseConnected && attemptIdx + 1 < candidateUrls.length) {
             connectToDatabaseEndpoint(candidateUrls, attemptIdx + 1);
@@ -1458,9 +1452,6 @@
       }
     }
 
-    /**
-     * Subscribe to `canopypoll_rooms/{roomCode}` using Firebase v13.4.0 Modular `onValue`
-     */
     function subscribeToActiveRoomInFirebase() {
       if (!isFirebaseConfigured || !fbDb) return;
       const session = getActiveSession();
@@ -1479,25 +1470,23 @@
       onValue(activeRoomRef, (snapshot) => {
         const remoteData = snapshot.val();
         if (!remoteData) {
-          // Only the presenter/host should initialize an empty room in Realtime Database
           if (studioMode !== 'participant') {
-            isRemoteRoomHydrated = true;
             pushActiveSessionToFirebase();
-          } else {
-            isRemoteRoomHydrated = false;
-            updateParticipantRoomBanner();
           }
           return;
         }
-
-        isRemoteRoomHydrated = true;
-        updateParticipantRoomBanner();
 
         const currentSess = getActiveSession();
         if (!currentSess) return;
 
         isApplyingRemoteSnapshot = true;
         try {
+          if (awaitingRemoteRoomHydration) {
+            awaitingRemoteRoomHydration = false;
+            const waitBanner = document.getElementById('participant-sync-waiting-banner');
+            if (waitBanner) waitBanner.classList.add('hidden');
+          }
+
           const prevLeafIds = new Set(currentSess.leaves.map(l => l.id));
 
           if (remoteData.title) currentSess.title = remoteData.title;
@@ -1513,7 +1502,6 @@
             }
           }
 
-          // Convert Firebase leaves map (supporting push keys or custom IDs) into sorted array
           const remoteLeavesRaw = remoteData.leaves
             ? Object.entries(remoteData.leaves).map(([key, val]) => ({
                 ...val,
@@ -1542,7 +1530,6 @@
             playChimeSound('sprout');
           }
 
-          // Sync Spotlight leaf if triggered by presenter
           if (remoteData.spotlightLeafId) {
             const idx = currentSess.leaves.findIndex(l => l.id === remoteData.spotlightLeafId);
             if (idx >= 0) spotlightIndex = idx;
@@ -1550,7 +1537,6 @@
             spotlightIndex = -1;
           }
 
-          // Sync remote wind gust trigger
           if (remoteData.windTrigger && remoteData.windTrigger > lastKnownWindTrigger) {
             lastKnownWindTrigger = remoteData.windTrigger;
             const wrapper = document.getElementById('tree-sway-wrapper');
@@ -1573,40 +1559,9 @@
       }, (error) => {
         console.warn('Firebase room listener warning:', error);
         updateCloudStatusBadge('uncreated');
-        updateParticipantRoomBanner();
       });
     }
 
-    function retryRoomSync() {
-      subscribedRoomKey = null;
-      subscribeToActiveRoomInFirebase();
-      showToast('↻ Checking presenter room...');
-    }
-
-    function updateParticipantRoomBanner() {
-      const banner = document.getElementById('participant-room-status-banner');
-      const text = document.getElementById('participant-room-status-text');
-      if (!banner || !text) return;
-
-      if (studioMode !== 'participant') {
-        banner.classList.add('hidden');
-        return;
-      }
-
-      if (!isFirebaseConnected) {
-        banner.classList.remove('hidden');
-        text.textContent = '⚠️ Connecting to Firebase cloud (ensure Realtime Database is enabled in Firebase Console)...';
-      } else if (!isRemoteRoomHydrated) {
-        banner.classList.remove('hidden');
-        text.textContent = '⏳ Waiting for presenter to open this room on their screen...';
-      } else {
-        banner.classList.add('hidden');
-      }
-    }
-
-    /**
-     * Push presenter's room metadata & leaves dictionary to `canopypoll_rooms/{roomCode}`
-     */
     function pushActiveSessionToFirebase(extraFields = {}) {
       if (!isFirebaseConfigured || !fbDb) return;
       const session = getActiveSession();
@@ -1642,9 +1597,6 @@
       }).catch(err => console.warn('Firebase room update warning:', err));
     }
 
-    /**
-     * Atomic Firebase `push()` for a single new leaf (prevents simultaneous phone race conditions)
-     */
     function pushSingleLeafToFirebase(roomCode, leafObj) {
       if (!isFirebaseConfigured || !fbDb) return;
       const roomKey = getCleanRoomKey(roomCode);
@@ -1662,9 +1614,6 @@
       }).catch(err => console.warn('Firebase leaf push warning:', err));
     }
 
-    /**
-     * Atomic Firebase `runTransaction()` for watering/upvoting a leaf across concurrent phones
-     */
     function incrementLeafWaterInFirebase(roomCode, leafId) {
       if (!isFirebaseConfigured || !fbDb) return;
       const roomKey = getCleanRoomKey(roomCode);
@@ -1696,8 +1645,8 @@
             <div class="font-bold">⚠️ Waiting for Realtime Database on <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200">canopypoll-live</code></div>
             <p class="text-amber-900/90 leading-relaxed">
               1. Open <strong>Firebase Console → Build → Realtime Database</strong> for project <code class="font-mono">canopypoll-live</code>.<br/>
-              2. Click <strong>Create Database</strong> and choose <strong>Start in test mode</strong>.<br/>
-              3. If you selected a region other than US or Singapore, paste its <code class="font-mono">databaseURL</code> below and click <strong>Save &amp; Reconnect</strong>.
+              2. Click <strong>Create Database</strong> and publish Rules with <code class="font-mono">".read": true, ".write": true</code>.<br/>
+              3. If you chose a region other than US or Singapore, paste its <code class="font-mono">databaseURL</code> below and click <strong>Save &amp; Reconnect</strong>.
             </p>
           `;
         }
@@ -1754,7 +1703,6 @@
       setTimeout(() => window.location.reload(), 500);
     }
 
-    // Fallback cross-tab storage event listener
     window.addEventListener('storage', (e) => {
       if (e.key === STORAGE_KEY && e.newValue) {
         try {
@@ -1814,7 +1762,7 @@
     }
 
     /**
-     * Web Audio API Gentle Botanical Sound Synthesizer (Zero external URLs)
+     * Web Audio API Gentle Botanical Sound Synthesizer
      */
     function toggleAudio() {
       audioEnabled = !audioEnabled;
@@ -1850,7 +1798,6 @@
         const gain = audioCtx.createGain();
 
         if (type === 'water') {
-          // Gentle water droplet bubble pitch rise
           osc.type = 'sine';
           osc.frequency.setValueAtTime(380, now);
           osc.frequency.exponentialRampToValueAtTime(760, now + 0.18);
@@ -1861,7 +1808,6 @@
           osc.start(now);
           osc.stop(now + 0.25);
         } else if (type === 'breeze') {
-          // Soft airy pentatonic chord shimmer
           [523.25, 659.25, 783.99].forEach((freq, i) => {
             const o = audioCtx.createOscillator();
             const g = audioCtx.createGain();
@@ -1875,7 +1821,6 @@
             o.stop(now + i * 0.08 + 0.75);
           });
         } else {
-          // Warm leaf sprout pentatonic bell
           const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
           const freq = notes[Math.floor(Math.random() * notes.length)];
           osc.type = 'sine';
@@ -1887,13 +1832,11 @@
           osc.start(now);
           osc.stop(now + 0.6);
         }
-      } catch (e) {
-        // Ignore audio context restrictions if blocked
-      }
+      } catch (e) {}
     }
 
     /**
-     * Navigation & View Routing (Hub vs Studio + Split/Presenter/Participant)
+     * Navigation & View Routing
      */
     function navigateToView(viewName) {
       currentView = viewName;
@@ -1905,6 +1848,7 @@
 
       if (viewName === 'hub') {
         stopSpotlightAutoplay();
+        if (isStageFullscreenActive()) exitStageFullscreen();
         hubEl.classList.remove('hidden');
         studioEl.classList.add('hidden');
         studioNav.classList.add('hidden');
@@ -1947,13 +1891,11 @@
         participantPanel.classList.remove('hidden', 'lg:col-span-4');
         participantPanel.classList.add('lg:col-span-6', 'lg:col-start-4');
       } else {
-        // Split Studio
         presenterPanel.classList.remove('hidden', 'lg:col-span-12');
         presenterPanel.classList.add('lg:col-span-8');
         participantPanel.classList.remove('hidden', 'lg:col-span-6', 'lg:col-start-4');
         participantPanel.classList.add('lg:col-span-4');
       }
-      updateParticipantRoomBanner();
     }
 
     /**
@@ -1965,6 +1907,7 @@
       activeSessionId = newSess.id;
       activeBranchFilter = 'ALL';
       spotlightIndex = -1;
+      randomPickHistory.clear();
       persistSessions();
       navigateToView('studio');
       showToast(`🌱 Launched "${newSess.title}"`);
@@ -2073,6 +2016,7 @@
       activeSessionId = newSess.id;
       activeBranchFilter = 'ALL';
       spotlightIndex = -1;
+      randomPickHistory.clear();
       persistSessions();
       regenerateBuilderRoomCode();
       navigateToView('studio');
@@ -2085,22 +2029,17 @@
       if (!raw) return;
       const formattedCode = raw.length === 6 ? `${raw.slice(0, 4)} ${raw.slice(4)}` : raw;
       let matched = sessions.find(s => s.roomCode.replace(/\s+/g, '').toUpperCase() === raw);
-      if (!matched && isFirebaseConfigured) {
-        // Create a local placeholder session synced to the remote room code
+      if (!matched) {
         matched = buildSessionFromTemplate('values', false, formattedCode);
+        matched.prompt = `Waiting for Room ${formattedCode}...`;
         sessions.unshift(matched);
+        awaitingRemoteRoomHydration = true;
       }
-      if (matched) {
-        activeSessionId = matched.id;
-        persistSessions(false);
-        studioMode = 'participant';
-        navigateToView('studio');
-        showToast(`📱 Joined Room ${matched.roomCode}`);
-      } else {
-        studioMode = 'participant';
-        navigateToView('studio');
-        showToast('📱 Opened Participant View');
-      }
+      activeSessionId = matched.id;
+      persistSessions(false);
+      studioMode = 'participant';
+      navigateToView('studio');
+      showToast(`📱 Joined Room ${matched.roomCode}`);
     }
 
     function renderHubSavedSessions() {
@@ -2141,6 +2080,7 @@
       activeSessionId = sessionId;
       activeBranchFilter = 'ALL';
       spotlightIndex = -1;
+      randomPickHistory.clear();
       persistSessions(false);
       navigateToView('studio');
     }
@@ -2162,7 +2102,6 @@
      * =========================================================================
      */
 
-    // Deterministic seeded PRNG so leaves stay anchored stably while new ones sprout
     function seededRandom(str, salt = 0) {
       let h = 2166136261 ^ salt;
       for (let i = 0; i < str.length; i++) {
@@ -2190,12 +2129,8 @@
       };
     }
 
-    /**
-     * Compute organic bough Bezier geometries arranged gracefully for 2 to 6 branches
-     */
     function computeBoughGeometries(branches) {
       const n = branches.length;
-      // Curated architectural spreads for 2, 3, 4, 5, and 6 boughs
       const presetsByCount = {
         2: [
           { p0: { x: 486, y: 405 }, p1: { x: 420, y: 315 }, p2: { x: 270, y: 265 }, p3: { x: 145, y: 215 }, labelPos: { x: 235, y: 212 } },
@@ -2236,9 +2171,6 @@
       }));
     }
 
-    /**
-     * Extract a crisp 1-2 word keyword engraved on each leaf
-     */
     function extractLeafKeyword(whyText) {
       const stopWords = new Set(['because', 'when', 'that', 'this', 'with', 'from', 'they', 'them', 'their', 'have', 'lets', 'make', 'makes', 'every', 'into', 'more', 'most', 'very', 'just', 'like', 'help', 'helps', 'team', 'each', 'other', 'only', 'work', 'will', 'turn', 'turns']);
       const cleaned = whyText.replace(/[^a-zA-Z0-9\s-]/g, ' ').trim();
@@ -2247,9 +2179,6 @@
       return chosen.length > 10 ? chosen.slice(0, 9) + '…' : chosen.toUpperCase();
     }
 
-    /**
-     * Main Tree SVG Renderer
-     */
     function renderTree() {
       const session = getActiveSession();
       if (!session) return;
@@ -2265,7 +2194,6 @@
       leavesLayer.innerHTML = '';
       labelsLayer.innerHTML = '';
 
-      // Scale ambient canopy glow dynamically with total leaves
       const auraRadius = Math.min(365, 210 + session.leaves.length * 6);
       auraCircle.setAttribute('r', auraRadius);
 
@@ -2276,7 +2204,6 @@
         const { p0, p1, p2, p3 } = b.geom;
         const isDimmed = activeBranchFilter !== 'ALL' && activeBranchFilter !== b.id;
         const leafCount = session.leaves.filter(l => l.branchId === b.id).length;
-        // Bough thickens organically as more leaves grow on it
         const boughWidth = Math.min(26, 15 + leafCount * 0.5);
 
         const dMain = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
@@ -2289,7 +2216,6 @@
         limb.setAttribute('opacity', isDimmed ? '0.24' : '1');
         branchesLayer.appendChild(limb);
 
-        // Warm bark highlight stroke
         const limbHighlight = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         limbHighlight.setAttribute('d', dMain);
         limbHighlight.setAttribute('fill', 'none');
@@ -2299,7 +2225,6 @@
         limbHighlight.setAttribute('opacity', isDimmed ? '0.14' : '0.68');
         branchesLayer.appendChild(limbHighlight);
 
-        // Secondary organic sub-twigs branching off the main bough
         [0.36, 0.62, 0.84].forEach((tVal, tIdx) => {
           const pt = evaluateCubicBezier(p0, p1, p2, p3, tVal);
           const tan = evaluateCubicTangent(p0, p1, p2, p3, tVal);
@@ -2331,7 +2256,6 @@
         const isDimmed = activeBranchFilter !== 'ALL' && activeBranchFilter !== b.id;
 
         branchLeaves.forEach((leaf, idx) => {
-          // Distribute leaves organically along t in [0.18, 0.98]
           const goldenStep = (idx * 0.61803398875) % 1;
           const t = 0.18 + goldenStep * 0.80;
           const anchor = evaluateCubicBezier(p0, p1, p2, p3, t);
@@ -2344,11 +2268,8 @@
 
           const lx = anchor.x + Math.cos(normalAngle) * radialSpread;
           const ly = anchor.y + Math.sin(normalAngle) * radialSpread;
-
-          // Orient leaf outward from stem
           const leafDeg = (normalAngle * 180) / Math.PI + 90;
 
-          // Watering scale multiplier: 1.0x up to 1.45x as water count rises
           const waterCount = leaf.waters || 0;
           const waterMultiplier = 1 + Math.min(waterCount * 0.065, 0.45);
           const densityBase = branchLeaves.length > 18 ? 0.72 : branchLeaves.length > 10 ? 0.82 : 0.92;
@@ -2356,12 +2277,11 @@
           const globalIndex = session.leaves.findIndex(item => item.id === leaf.id);
           const isSpotlighted = spotlightIndex === globalIndex;
           const isPulseHighlighted = highlightedLeafId === leaf.id;
-          const finalScale = densityBase * waterMultiplier * (isSpotlighted ? 1.2 : 1.0);
+          const finalScale = densityBase * waterMultiplier * (isSpotlighted ? 1.24 : 1.0);
 
           const shadeIdx = Math.floor(seededRandom(leaf.id, 3) * palette.shades.length);
           const fillColor = palette.shades[shadeIdx];
 
-          // Outer positioning group
           const gOuter = document.createElementNS('http://www.w3.org/2000/svg', 'g');
           gOuter.setAttribute('transform', `translate(${lx.toFixed(1)}, ${ly.toFixed(1)})`);
           gOuter.setAttribute('class', `leaf-node ${leaf.isNew ? 'leaf-sprout-anim' : ''} ${isSpotlighted || isPulseHighlighted ? 'leaf-highlighted' : ''}`);
@@ -2371,7 +2291,6 @@
           gOuter.style.setProperty('--flutter-dur', `${(3.8 + seededRandom(leaf.id, 4) * 2.5).toFixed(2)}s`);
           gOuter.style.setProperty('--flutter-delay', `${(-seededRandom(leaf.id, 5) * 4).toFixed(2)}s`);
 
-          // Petiole stem connecting leaf back to bough
           const stem = document.createElementNS('http://www.w3.org/2000/svg', 'line');
           stem.setAttribute('x1', '0');
           stem.setAttribute('y1', '0');
@@ -2382,7 +2301,6 @@
           stem.setAttribute('stroke-linecap', 'round');
           gOuter.appendChild(stem);
 
-          // Pulse ring when "View My Leaf" is triggered
           if (isPulseHighlighted) {
             const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             ring.setAttribute('cx', '0');
@@ -2395,12 +2313,10 @@
             gOuter.appendChild(ring);
           }
 
-          // Inner animated leaf blade container
           const gInner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
           gInner.setAttribute('class', 'leaf-inner');
           gInner.style.transform = `rotate(${leafDeg.toFixed(1)}deg) scale(${finalScale.toFixed(2)})`;
 
-          // Organic Leaf Blade Silhouette
           const blade = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           blade.setAttribute('d', palette.bladePath);
           blade.setAttribute('fill', fillColor);
@@ -2409,7 +2325,6 @@
           blade.setAttribute('filter', waterCount >= 3 ? 'url(#wateredGlow)' : 'url(#leafShadow)');
           gInner.appendChild(blade);
 
-          // Botanical Midrib & Lateral Veins
           const vein = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           vein.setAttribute('d', 'M 0 0 Q 1 -30 0 -58 M 0 -22 L -9 -31 M 0 -36 L 9 -45');
           vein.setAttribute('stroke', 'rgba(255,255,255,0.38)');
@@ -2418,7 +2333,6 @@
           vein.setAttribute('fill', 'none');
           gInner.appendChild(vein);
 
-          // Subtle Dewdrop Sparkle on Watered Leaves
           if (waterCount > 0) {
             const dew = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             dew.setAttribute('cx', '-7');
@@ -2429,7 +2343,6 @@
             gInner.appendChild(dew);
           }
 
-          // Engraved Keyword on Leaf Blade
           const kw = extractLeafKeyword(leaf.why);
           const kwText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
           const normDeg = ((leafDeg % 360) + 360) % 360;
@@ -2451,12 +2364,12 @@
 
           gOuter.appendChild(gInner);
 
-          // Interactive Hover & Click Listeners
           gOuter.addEventListener('mouseenter', (ev) => showLeafTooltip(ev, leaf, b));
           gOuter.addEventListener('mousemove', (ev) => moveLeafTooltip(ev));
           gOuter.addEventListener('mouseleave', hideLeafTooltip);
           gOuter.addEventListener('click', (ev) => {
             ev.stopPropagation();
+            lastPickWasRandom = false;
             openLeafSpotlight(globalIndex);
           });
 
@@ -2512,9 +2425,6 @@
       });
     }
 
-    /**
-     * Hover Tooltip Positioning & Display
-     */
     function showLeafTooltip(event, leaf, branch) {
       const tooltip = document.getElementById('leaf-tooltip');
       document.getElementById('tooltip-branch').textContent = branch.label;
@@ -2530,12 +2440,8 @@
       const offset = 16;
       let left = event.clientX + offset;
       let top = event.clientY + offset;
-      if (left + 290 > window.innerWidth) {
-        left = event.clientX - 295;
-      }
-      if (top + 135 > window.innerHeight) {
-        top = event.clientY - 135;
-      }
+      if (left + 290 > window.innerWidth) left = event.clientX - 295;
+      if (top + 135 > window.innerHeight) top = event.clientY - 135;
       tooltip.style.left = `${Math.max(10, left)}px`;
       tooltip.style.top = `${Math.max(10, top)}px`;
     }
@@ -2546,9 +2452,87 @@
 
     /**
      * =========================================================================
-     * INTERACTIVE LEAF WATERING (UPVOTING), SPOTLIGHT & ENVIRONMENTAL CONTROLS
+     * RANDOM LEAF PICKER, LEAF WATERING, SPOTLIGHT & FULL SCREEN STAGE
      * =========================================================================
      */
+
+    function pickRandomLeaf() {
+      const session = getActiveSession();
+      if (!session || session.leaves.length === 0) {
+        showToast('Plant or simulate a few leaves first!');
+        return;
+      }
+
+      if (randomPickSpinTimer) return;
+      stopSpotlightAutoplay();
+
+      const candidateIndices = session.leaves
+        .map((leaf, idx) => ({ leaf, idx }))
+        .filter(item => activeBranchFilter === 'ALL' || item.leaf.branchId === activeBranchFilter)
+        .map(item => item.idx);
+
+      if (candidateIndices.length === 0) {
+        showToast('No leaves on this filtered branch yet.');
+        return;
+      }
+
+      let unvisited = candidateIndices.filter(idx => !randomPickHistory.has(session.leaves[idx].id));
+      if (unvisited.length === 0) {
+        randomPickHistory.clear();
+        unvisited = [...candidateIndices];
+      }
+
+      if (unvisited.length > 1 && spotlightIndex >= 0) {
+        unvisited = unvisited.filter(idx => idx !== spotlightIndex);
+      }
+
+      const finalChosenIdx = unvisited[Math.floor(Math.random() * unvisited.length)];
+      randomPickHistory.add(session.leaves[finalChosenIdx].id);
+
+      const btn = document.getElementById('btn-random-leaf');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>🎲 Spinning Canopy...</span>';
+      }
+
+      const totalSteps = Math.min(12, Math.max(6, candidateIndices.length * 2));
+      let step = 0;
+
+      randomPickSpinTimer = setInterval(() => {
+        step++;
+        if (step < totalSteps) {
+          const previewIdx = candidateIndices[step % candidateIndices.length];
+          lastPickWasRandom = true;
+          spotlightIndex = previewIdx;
+          renderSpotlightCard();
+          renderTree();
+          playChimeSound('water');
+        } else {
+          clearInterval(randomPickSpinTimer);
+          randomPickSpinTimer = null;
+
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span>🎲 Pick Random Leaf</span>';
+          }
+
+          lastPickWasRandom = true;
+          openLeafSpotlight(finalChosenIdx);
+          highlightedLeafId = session.leaves[finalChosenIdx].id;
+          triggerWindGust();
+
+          const chosenLeaf = session.leaves[finalChosenIdx];
+          showToast(`🎲 Picked: ${chosenLeaf.author || 'Anonymous'}!`);
+
+          setTimeout(() => {
+            if (highlightedLeafId === chosenLeaf.id) {
+              highlightedLeafId = null;
+              renderTree();
+            }
+          }, 4200);
+        }
+      }, 115);
+    }
 
     function waterLeaf(leafId) {
       const session = getActiveSession();
@@ -2597,6 +2581,7 @@
     }
 
     function cycleSpotlight(delta) {
+      lastPickWasRandom = false;
       openLeafSpotlight(spotlightIndex + delta);
     }
 
@@ -2610,89 +2595,13 @@
         showToast('Plant or simulate a few leaves first!');
         return;
       }
+      lastPickWasRandom = false;
       if (spotlightIndex < 0) openLeafSpotlight(0);
       document.getElementById('spotlight-btn-label').textContent = 'Stop Cycling';
       spotlightAutoplayTimer = setInterval(() => {
         cycleSpotlight(1);
       }, 4500);
       showToast('✦ Spotlight cycling every 4.5s');
-    }
-
-    /**
-     * Random Leaf Picker: Spins across eligible leaves (respecting branch filter & avoiding repeats)
-     */
-    function pickRandomLeaf() {
-      const session = getActiveSession();
-      if (!session || session.leaves.length === 0) {
-        showToast('Plant or simulate a few leaves first!');
-        return;
-      }
-      if (isRandomSpinning) return;
-
-      stopSpotlightAutoplay();
-
-      // Respect active branch filter if a specific bough is selected
-      const candidateIndices = session.leaves
-        .map((leaf, idx) => ({ leaf, idx }))
-        .filter(({ leaf }) => activeBranchFilter === 'ALL' || leaf.branchId === activeBranchFilter)
-        .map(({ idx }) => idx);
-
-      if (candidateIndices.length === 0) {
-        showToast('No leaves on the filtered branch yet!');
-        return;
-      }
-
-      // Filter out already-picked leaves until every leaf in the pool has had a turn
-      let unvisited = candidateIndices.filter(idx => !randomPickHistory.has(session.leaves[idx].id));
-      if (unvisited.length === 0) {
-        randomPickHistory.clear();
-        unvisited = candidateIndices;
-      }
-
-      const chosenGlobalIdx = unvisited[Math.floor(Math.random() * unvisited.length)];
-      const chosenLeaf = session.leaves[chosenGlobalIdx];
-      randomPickHistory.add(chosenLeaf.id);
-
-      const btn = document.getElementById('btn-random-leaf');
-      isRandomSpinning = true;
-      if (btn) {
-        btn.disabled = true;
-        btn.classList.add('opacity-75');
-      }
-
-      // Animated roulette hop across leaves before landing on the winner
-      const totalHops = Math.min(10, Math.max(5, candidateIndices.length * 2));
-      let hop = 0;
-
-      const stepSpin = () => {
-        if (hop < totalHops) {
-          const previewIdx = candidateIndices[Math.floor(Math.random() * candidateIndices.length)];
-          highlightedLeafId = session.leaves[previewIdx].id;
-          playChimeSound('sprout');
-          renderTree();
-          hop++;
-          setTimeout(stepSpin, 65 + hop * 18);
-        } else {
-          isRandomSpinning = false;
-          if (btn) {
-            btn.disabled = false;
-            btn.classList.remove('opacity-75');
-          }
-          highlightedLeafId = chosenLeaf.id;
-          openLeafSpotlight(chosenGlobalIdx);
-          triggerWindGust();
-          const b = session.branches.find(br => br.id === chosenLeaf.branchId);
-          showToast(`🎲 Picked ${chosenLeaf.author || 'Anonymous'} on ${b ? b.label : 'the canopy'}!`);
-          setTimeout(() => {
-            if (highlightedLeafId === chosenLeaf.id) {
-              highlightedLeafId = null;
-              renderTree();
-            }
-          }, 3500);
-        }
-      };
-
-      stepSpin();
     }
 
     function stopSpotlightAutoplay() {
@@ -2706,6 +2615,7 @@
 
     function closeSpotlight() {
       spotlightIndex = -1;
+      lastPickWasRandom = false;
       stopSpotlightAutoplay();
       document.getElementById('spotlight-card').classList.add('hidden');
       renderTree();
@@ -2725,6 +2635,10 @@
 
       const leaf = session.leaves[spotlightIndex];
       const branch = session.branches.find(b => b.id === leaf.branchId);
+      const modeBadge = document.getElementById('spotlight-mode-badge');
+      if (modeBadge) {
+        modeBadge.textContent = lastPickWasRandom ? '🎲 Random Pick' : '✦ Leaf Spotlight';
+      }
       document.getElementById('spotlight-branch-badge').textContent = branch ? branch.label : 'VALUE';
       document.getElementById('spotlight-author').textContent = `— ${leaf.author || 'Anonymous'} (${spotlightIndex + 1} of ${session.leaves.length})`;
       document.getElementById('spotlight-time').textContent = `• ${formatRelativeTime(leaf.createdAt)}`;
@@ -2733,18 +2647,97 @@
       card.classList.remove('hidden');
     }
 
-    // Keyboard navigation for Spotlight Mode
+    // Keyboard navigation for Spotlight Mode & Full Screen Stage
     window.addEventListener('keydown', (e) => {
-      if (currentView !== 'studio' || spotlightIndex < 0) return;
+      if (currentView !== 'studio') return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleStageFullscreen();
+        return;
+      }
+      if (e.key === 'Escape' && isStageFullscreenActive()) {
+        exitStageFullscreen();
+        return;
+      }
+      if (spotlightIndex < 0) return;
       if (e.key === 'ArrowRight') cycleSpotlight(1);
       if (e.key === 'ArrowLeft') cycleSpotlight(-1);
       if (e.key === 'Escape') closeSpotlight();
     });
 
     /**
-     * Trigger Gentle Wind Gust Wave & Atmospheric Lighting Controls
+     * Full Screen Presentation Stage (Native Fullscreen API + Theater-Mode Fallback)
      */
+    function isStageFullscreenActive() {
+      const stage = document.getElementById('tree-stage-card');
+      return Boolean(
+        document.fullscreenElement === stage ||
+        document.webkitFullscreenElement === stage ||
+        (stage && stage.classList.contains('stage-fullscreen-fallback'))
+      );
+    }
+
+    function syncFullscreenButtonUI() {
+      const active = isStageFullscreenActive();
+      const expandIcon = document.getElementById('fs-icon-expand');
+      const compressIcon = document.getElementById('fs-icon-compress');
+      const label = document.getElementById('fs-btn-label');
+      const hud = document.getElementById('fullscreen-stage-hud');
+      const session = getActiveSession();
+
+      if (expandIcon) expandIcon.classList.toggle('hidden', active);
+      if (compressIcon) compressIcon.classList.toggle('hidden', !active);
+      if (label) label.textContent = active ? 'Exit Full Screen' : 'Full Screen';
+
+      if (hud) {
+        hud.classList.toggle('hidden', !active);
+        if (active && session) {
+          document.getElementById('fs-hud-room').textContent = `Join Room ${session.roomCode}`;
+          document.getElementById('fs-hud-prompt').textContent = session.prompt;
+        }
+      }
+    }
+
+    async function toggleStageFullscreen() {
+      const stage = document.getElementById('tree-stage-card');
+      if (!stage) return;
+
+      if (isStageFullscreenActive()) {
+        await exitStageFullscreen();
+        return;
+      }
+
+      try {
+        if (stage.requestFullscreen) {
+          await stage.requestFullscreen();
+        } else if (stage.webkitRequestFullscreen) {
+          await stage.webkitRequestFullscreen();
+        } else {
+          stage.classList.add('stage-fullscreen-fallback');
+        }
+      } catch (err) {
+        stage.classList.add('stage-fullscreen-fallback');
+      }
+      syncFullscreenButtonUI();
+    }
+
+    async function exitStageFullscreen() {
+      const stage = document.getElementById('tree-stage-card');
+      if (stage) stage.classList.remove('stage-fullscreen-fallback');
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          await document.webkitExitFullscreen();
+        }
+      } catch (err) {}
+      syncFullscreenButtonUI();
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenButtonUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenButtonUI);
+
     function triggerWindGust() {
       const wrapper = document.getElementById('tree-sway-wrapper');
       wrapper.classList.remove('tree-gust-active');
@@ -2799,6 +2792,9 @@
       const mStop1 = document.getElementById('meadow-stop-1');
       const mStop2 = document.getElementById('meadow-stop-2');
       const sunRays = document.getElementById('sun-rays-layer');
+      const preserveFallback = isStageFullscreenActive() && stage.classList.contains('stage-fullscreen-fallback')
+        ? ' stage-fullscreen-fallback'
+        : '';
 
       document.querySelectorAll('.amb-btn').forEach(btn => {
         btn.classList.remove('bg-forest-900', 'text-white');
@@ -2810,21 +2806,21 @@
         activeBtn.classList.remove('text-slate-600');
       }
 
-      stage.className = 'relative rounded-3xl border border-parchment-200 shadow-xs overflow-hidden transition-colors duration-700 ';
+      stage.className = 'relative rounded-3xl border border-parchment-200 shadow-xs overflow-hidden transition-colors duration-700 ' + preserveFallback;
       if (mode === 'golden') {
-        stage.className += 'bg-gradient-to-b from-[#fef3c7] via-[#fde68a]/55 to-[#ead6b5]';
+        stage.className += ' bg-gradient-to-b from-[#fef3c7] via-[#fde68a]/55 to-[#ead6b5]';
         hillBack.setAttribute('fill', '#e5d4b6');
         mStop1.setAttribute('stop-color', '#d8c39b');
         mStop2.setAttribute('stop-color', '#c3aa80');
         sunRays.setAttribute('opacity', '1');
       } else if (mode === 'twilight') {
-        stage.className += 'bg-gradient-to-b from-[#0c231c] via-[#14352c] to-[#1c3e32]';
+        stage.className += ' bg-gradient-to-b from-[#0c231c] via-[#14352c] to-[#1c3e32]';
         hillBack.setAttribute('fill', '#112c24');
         mStop1.setAttribute('stop-color', '#0b221b');
         mStop2.setAttribute('stop-color', '#081913');
         sunRays.setAttribute('opacity', '0.18');
       } else {
-        stage.className += 'bg-gradient-to-b from-[#f3f8f4] via-[#faf8f1] to-[#ede6d4]';
+        stage.className += ' bg-gradient-to-b from-[#f3f8f4] via-[#faf8f1] to-[#ede6d4]';
         hillBack.setAttribute('fill', '#e0ead6');
         mStop1.setAttribute('stop-color', '#d5e4d2');
         mStop2.setAttribute('stop-color', '#bfd4ba');
@@ -2887,7 +2883,6 @@
       playChimeSound('sprout');
 
       if (isFirebaseConfigured && fbDb) {
-        // Atomic leaf write so simultaneous phones never overwrite each other
         pushSingleLeafToFirebase(session.roomCode, newLeaf);
         persistSessions(false);
       } else {
@@ -2896,7 +2891,6 @@
 
       renderAll();
 
-      // Clear transient sprout class after animation completes
       setTimeout(() => {
         newLeaf.isNew = false;
       }, 800);
@@ -2922,9 +2916,6 @@
       }, 4500);
     }
 
-    /**
-     * Staggered Crowd Simulation: Sprouts 5 realistic reflections one by one
-     */
     function simulateCrowd() {
       const session = getActiveSession();
       if (!session) return;
@@ -2989,15 +2980,12 @@
       const session = getActiveSession();
       if (!session) return;
 
-      // Ensure valid selected branch for participant
       if (!selectedParticipantBranchId || !session.branches.some(b => b.id === selectedParticipantBranchId)) {
         selectedParticipantBranchId = session.branches[0]?.id;
       }
 
-      // Sync Ambiance
       setAmbiance(session.ambiance || 'morning');
 
-      // Update Top Nav & Headers
       document.getElementById('nav-leaf-badge').textContent = session.leaves.length;
       document.getElementById('session-title-pill').textContent = session.title;
       document.getElementById('studio-prompt-display').textContent = session.prompt;
@@ -3005,8 +2993,11 @@
       document.getElementById('studio-room-code').textContent = session.roomCode;
       document.getElementById('participant-room-badge').textContent = `Room ${session.roomCode}`;
       document.getElementById('stream-total-badge').textContent = `${session.leaves.length} total`;
+      if (isStageFullscreenActive()) {
+        document.getElementById('fs-hud-room').textContent = `Join Room ${session.roomCode}`;
+        document.getElementById('fs-hud-prompt').textContent = session.prompt;
+      }
 
-      // Lock State UI
       const lockBadge = document.getElementById('submissions-lock-badge');
       const lockBtnLabel = document.getElementById('lock-btn-label');
       const submitBtn = document.getElementById('submit-leaf-btn');
@@ -3157,7 +3148,7 @@
       if (!session) return;
       const listEl = document.getElementById('modal-branches-list');
 
-      listEl.innerHTML = session.branches.map((b, idx) => {
+      listEl.innerHTML = session.branches.map((b) => {
         const count = session.leaves.filter(l => l.branchId === b.id).length;
         return `
           <div class="flex items-center gap-2 bg-parchment-50 p-2.5 rounded-2xl border border-parchment-200">
@@ -3245,26 +3236,27 @@
     }
 
     /**
-     * QR Code Generator (Scannable QRCodeJS + Mini SVG Preview)
+     * QR Code Generator (Always targets https://bignobit.github.io/canopypoll/index.html)
      */
-    const PRODUCTION_PUBLIC_URL = 'https://bignobit.github.io/canopypoll/index.html';
-
     function getParticipantJoinUrl() {
       const session = getActiveSession();
       const code = session ? session.roomCode.replace(/\s+/g, '') : '482971';
       try {
-        const isPublicWeb =
-          window.location.protocol.startsWith('http') &&
-          !['localhost', '127.0.0.1'].includes(window.location.hostname) &&
-          !window.location.hostname.includes('googleusercontent') &&
+        const currentOrigin = window.location.origin;
+        const isPublicWebHost =
+          currentOrigin &&
+          currentOrigin !== 'null' &&
+          !currentOrigin.startsWith('file:') &&
+          !window.location.hostname.includes('localhost') &&
+          !window.location.hostname.includes('127.0.0.1') &&
+          !window.location.hostname.includes('usercontent') &&
           !window.location.hostname.includes('webcontainer');
 
-        const baseUrl = isPublicWeb ? window.location.href : PRODUCTION_PUBLIC_URL;
-        const url = new URL(baseUrl);
+        const baseHref = isPublicWebHost ? window.location.href : PRODUCTION_PUBLIC_URL;
+        const url = new URL(baseHref);
         url.searchParams.set('mode', 'participant');
         url.searchParams.set('room', code);
 
-        // Embed custom databaseURL override in QR link if user specified a custom region
         const storedOverride = localStorage.getItem(FIREBASE_OVERRIDE_KEY);
         if (storedOverride) {
           const parsed = JSON.parse(storedOverride);
@@ -3305,14 +3297,12 @@
       const joinUrl = getParticipantJoinUrl();
       document.getElementById('qr-modal-room-code').textContent = session.roomCode;
       const urlPreviewEl = document.getElementById('qr-modal-url-preview');
-      if (urlPreviewEl) {
-        urlPreviewEl.textContent = joinUrl;
-        urlPreviewEl.title = joinUrl;
-      }
+      if (urlPreviewEl) urlPreviewEl.textContent = joinUrl;
+
       const helperEl = document.getElementById('qr-modal-helper-text');
       if (helperEl) {
         helperEl.innerHTML = isFirebaseConnected
-          ? 'Scan with any smartphone camera—participants join <strong class="text-emerald-800">canopypoll-live</strong> and sprout leaves onto your screen in real time!'
+          ? 'Scan with any smartphone camera—participants join <strong class="text-emerald-800">bignobit.github.io/canopypoll</strong> and sprout leaves live!'
           : 'Pre-configured with <strong class="text-forest-950">canopypoll-live</strong>. Ensure Realtime Database is enabled in Firebase Console for multi-phone live sync.';
       }
       renderScannableQrCode(joinUrl);
@@ -3354,7 +3344,7 @@
     }
 
     /**
-     * Workshop Analytics & Harvest Modal (Distribution Bars, Top Leaderboard, Clusters & Exports)
+     * Workshop Analytics & Harvest Modal
      */
     function openHarvestModal() {
       const session = getActiveSession();
@@ -3367,7 +3357,6 @@
 
       const body = document.getElementById('harvest-body');
 
-      // 1. Visual Branch Distribution Bars
       const distributionHtml = `
         <div class="bg-parchment-50 rounded-2xl border border-parchment-200 p-4 space-y-3">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Branch Distribution</h4>
@@ -3395,7 +3384,6 @@
         </div>
       `;
 
-      // 2. Top-Watered Leaves Leaderboard & Recurring Theme Tags
       const topLeaves = [...session.leaves]
         .sort((a, b) => (b.waters || 0) - (a.waters || 0))
         .slice(0, 3);
@@ -3442,7 +3430,6 @@
         </div>
       `;
 
-      // 3. Full Branch-by-Branch Leaf Directory
       const fullDirectoryHtml = session.branches.map(b => {
         const items = session.leaves.filter(l => l.branchId === b.id);
         const palette = PALETTES[b.palette] || PALETTES.emerald;
@@ -3475,9 +3462,6 @@
       document.getElementById('harvest-modal').classList.add('hidden');
     }
 
-    /**
-     * Export SVG Tree onto HTML5 Canvas with Session Header & Stats -> Download PNG
-     */
     function exportTreePngSnapshot() {
       const session = getActiveSession();
       const svgEl = document.getElementById('living-tree-svg');
@@ -3495,15 +3479,11 @@
         canvas.height = 1140;
         const ctx = canvas.getContext('2d');
 
-        // Background color matching active ambiance
         ctx.fillStyle = session.ambiance === 'twilight' ? '#0c231c' : session.ambiance === 'golden' ? '#fef3c7' : '#f3f8f4';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Draw SVG tree below header banner
         ctx.drawImage(img, 0, 90, 1600, 1050);
         URL.revokeObjectURL(url);
 
-        // Title & Stats Header Overlay
         ctx.fillStyle = session.ambiance === 'twilight' ? '#fdfcf8' : '#0b221a';
         ctx.font = 'bold 34px Georgia, serif';
         ctx.fillText(session.title, 56, 62);
@@ -3521,9 +3501,6 @@
       img.src = url;
     }
 
-    /**
-     * Export Session Responses as CSV File
-     */
     function exportSessionCsv() {
       const session = getActiveSession();
       if (!session) return;
@@ -3551,9 +3528,6 @@
       showToast('📊 CSV report downloaded!');
     }
 
-    /**
-     * Copy Formatted Markdown Summary Report to Clipboard
-     */
     function copyMarkdownReport() {
       const session = getActiveSession();
       if (!session) return;
@@ -3578,9 +3552,6 @@
       copyTextFallback(md, '📋 Markdown summary copied to clipboard!');
     }
 
-    /**
-     * Prompt Editor & Canopy Reset Modals
-     */
     function openPromptEditorModal() {
       const session = getActiveSession();
       if (!session) return;
@@ -3618,6 +3589,7 @@
       if (!session) return;
       session.leaves = [];
       spotlightIndex = -1;
+      randomPickHistory.clear();
       stopSpotlightAutoplay();
       persistSessions();
       renderAll();
@@ -3680,13 +3652,10 @@
         .replace(/'/g, '&#39;');
     }
 
-    /**
-     * Expose handlers globally so inline HTML event attributes (`onclick`, `onsubmit`, etc.) work inside `<script type="module">`
-     */
+    // Bind global functions for inline HTML event attributes
     Object.assign(window, {
       navigateToView,
       setStudioMode,
-      retryRoomSync,
       toggleAudio,
       openCloudSetupModal,
       closeCloudSetupModal,
@@ -3722,12 +3691,14 @@
       setBranchFilter,
       setAmbiance,
       adjustTreeZoom,
+      toggleStageFullscreen,
+      exitStageFullscreen,
+      pickRandomLeaf,
       waterLeaf,
       waterSpotlightLeaf,
       cycleSpotlight,
       closeSpotlight,
       simulateCrowd,
-      pickRandomLeaf,
       triggerWindGust,
       toggleSpotlightAutoplay,
       toggleSubmissionsLock,
@@ -3745,38 +3716,50 @@
      * Application Bootstrap & URL Query Parameter Routing (?mode=participant&room=XXXX)
      */
     window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const requestedMode = params.get('mode');
-      const requestedRoom = params.get('room');
-
       loadSessionsFromStorage();
       initAmbientParticles();
       renderBuilderBranches();
       renderHubSavedSessions();
 
+      const params = new URLSearchParams(window.location.search);
+      const requestedMode = params.get('mode');
+      const requestedRoom = params.get('room');
+
+      if (requestedMode === 'participant' || requestedMode === 'presenter' || requestedMode === 'split') {
+        studioMode = requestedMode;
+      }
+
       if (requestedRoom) {
         const cleanReq = requestedRoom.replace(/\s+/g, '').toUpperCase();
         const formattedCode = cleanReq.length === 6 ? `${cleanReq.slice(0, 4)} ${cleanReq.slice(4)}` : cleanReq;
-        // Always prioritize a fresh room session matching the QR room code so stale localStorage rooms don't override it
         let found = sessions.find(s => s.roomCode.replace(/\s+/g, '').toUpperCase() === cleanReq);
-        if (!found) {
-          found = buildSessionFromTemplate('values', false, formattedCode);
-          found.title = 'Joining Live Workshop...';
-          found.prompt = 'Loading question from presenter...';
-          sessions.unshift(found);
+
+        if (!found || requestedMode === 'participant') {
+          if (!found) {
+            found = buildSessionFromTemplate('values', false, formattedCode);
+            sessions.unshift(found);
+          }
+          if (requestedMode === 'participant') {
+            found.leaves = [];
+            found.prompt = `Syncing live question for Room ${formattedCode}...`;
+            awaitingRemoteRoomHydration = true;
+            const waitBanner = document.getElementById('participant-sync-waiting-banner');
+            const waitLabel = document.getElementById('waiting-room-label');
+            if (waitLabel) waitLabel.textContent = formattedCode;
+            if (waitBanner) waitBanner.classList.remove('hidden');
+          }
         }
         activeSessionId = found.id;
       }
 
+      // Initialize Firebase AFTER target room & mode are resolved
+      initFirebaseSync();
+
       if (requestedMode === 'participant' || requestedMode === 'presenter' || requestedMode === 'split') {
-        studioMode = requestedMode;
         navigateToView('studio');
       } else {
         navigateToView('hub');
       }
-
-      // Initialize Firebase AFTER studioMode & requestedRoom are set so participant mode never overwrites presenter's room
-      initFirebaseSync();
     });
   </script>
 </body>
