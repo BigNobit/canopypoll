@@ -2280,22 +2280,39 @@
       });
 
       // 2. Render Leaves Clustered Organically Along Their Assigned Bough
-      branchGeoms.forEach((b) => {
+      branchGeoms.forEach((b, bIndex) => {
         const { p0, p1, p2, p3 } = b.geom;
         const palette = PALETTES[b.palette] || PALETTES.emerald;
-        const branchLeaves = session.leaves.filter(l => l.branchId === b.id);
+        const normalizedBLabel = (b.label || '').trim().toUpperCase();
+
+        // Match leaves by exact branchId, branch label fallback, or default to first branch if orphaned
+        const branchLeaves = session.leaves.filter(l => {
+          if (l.branchId === b.id) return true;
+          const exactMatchExists = session.branches.some(br => br.id === l.branchId);
+          if (!exactMatchExists) {
+            const rawId = String(l.branchId || '').toUpperCase();
+            if (normalizedBLabel && rawId.includes(normalizedBLabel)) return true;
+            if (bIndex === 0 && !session.branches.some(br => rawId.includes((br.label || '').trim().toUpperCase()))) {
+              return true;
+            }
+          }
+          return false;
+        });
+
         const isDimmed = activeBranchFilter !== 'ALL' && activeBranchFilter !== b.id;
 
         branchLeaves.forEach((leaf, idx) => {
-          const goldenStep = (idx * 0.61803398875) % 1;
-          const t = 0.18 + goldenStep * 0.80;
+          // Distribute leaves evenly and organically along the bough (t in [0.22, 0.96])
+          const goldenStep = ((idx + 0.5) * 0.61803398875) % 1;
+          const t = 0.22 + goldenStep * 0.74;
           const anchor = evaluateCubicBezier(p0, p1, p2, p3, t);
           const tan = evaluateCubicTangent(p0, p1, p2, p3, t);
           const tangentAngle = Math.atan2(tan.y, tan.x);
 
           const side = idx % 2 === 0 ? -1 : 1;
-          const radialSpread = 22 + seededRandom(leaf.id, 1) * 44;
-          const normalAngle = tangentAngle + side * (Math.PI / 2) + (seededRandom(leaf.id, 2) - 0.5) * 0.45;
+          // Keep leaves tightly clustered along their bough & sub-twigs (12px–34px offset)
+          const radialSpread = 12 + seededRandom(leaf.id, 1) * 22;
+          const normalAngle = tangentAngle + side * (Math.PI / 2) + (seededRandom(leaf.id, 2) - 0.5) * 0.35;
 
           const lx = anchor.x + Math.cos(normalAngle) * radialSpread;
           const ly = anchor.y + Math.sin(normalAngle) * radialSpread;
@@ -2322,27 +2339,16 @@
           gOuter.style.setProperty('--flutter-dur', `${(3.8 + seededRandom(leaf.id, 4) * 2.5).toFixed(2)}s`);
           gOuter.style.setProperty('--flutter-delay', `${(-seededRandom(leaf.id, 5) * 4).toFixed(2)}s`);
 
+          // Petiole stem connecting directly from leaf base back to exact anchor point on the bough
           const stem = document.createElementNS('http://www.w3.org/2000/svg', 'line');
           stem.setAttribute('x1', '0');
           stem.setAttribute('y1', '0');
-          stem.setAttribute('x2', (-Math.cos(normalAngle) * Math.min(radialSpread * 0.48, 22)).toFixed(1));
-          stem.setAttribute('y2', (-Math.sin(normalAngle) * Math.min(radialSpread * 0.48, 22)).toFixed(1));
+          stem.setAttribute('x2', (anchor.x - lx).toFixed(1));
+          stem.setAttribute('y2', (anchor.y - ly).toFixed(1));
           stem.setAttribute('stroke', '#473124');
-          stem.setAttribute('stroke-width', '2.1');
+          stem.setAttribute('stroke-width', '2.2');
           stem.setAttribute('stroke-linecap', 'round');
           gOuter.appendChild(stem);
-
-          if (isPulseHighlighted) {
-            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            ring.setAttribute('cx', '0');
-            ring.setAttribute('cy', '-28');
-            ring.setAttribute('r', '34');
-            ring.setAttribute('fill', 'none');
-            ring.setAttribute('stroke', '#facc15');
-            ring.setAttribute('stroke-width', '3');
-            ring.setAttribute('class', 'highlight-pulse-ring');
-            gOuter.appendChild(ring);
-          }
 
           const gInner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
           gInner.setAttribute('class', 'leaf-inner');
@@ -2899,7 +2905,9 @@
         return;
       }
 
-      const branchId = selectedParticipantBranchId || session.branches[0].id;
+      const branchId = (selectedParticipantBranchId && session.branches.some(b => b.id === selectedParticipantBranchId))
+        ? selectedParticipantBranchId
+        : session.branches[0].id;
       const newLeaf = {
         id: 'leaf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         branchId,
